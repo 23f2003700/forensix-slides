@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dalal Street: The Forensics Challenge, Team 02</title>
+<meta name="description" content="Team 02 Forensix, Financial Forensics project, IIT Madras">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/iitm.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="deck">
+
+<section class="cover" data-who="Sumit" data-job="Opening">
+  <div>
+    <img src="assets/iitm.svg" alt="IIT Madras logo">
+    <h1>Dalal Street: The Forensics Challenge</h1>
+    <p class="lead">Financial Forensics project, IIT Madras</p>
+    <p class="team"><b>Team 02, Forensix</b>Sumit, Aakarsh Shreshth, Mohammad Kashan, Nachiket Kishor Gore, Aaryan Choudhary, Akul Bansal</p>
+    <p class="hint">Click to begin</p>
+  </div>
+  <div><div class="chart" id="c-cover"></div><p class="note">2,012 companies. We chose 24.</p></div>
+</section>
+
+<section class="brief" data-who="Sumit" data-job="Opening">
+  <h2>₹10,00,000 to invest across 2,012 companies with no names</h2>
+  <div class="three">
+    <div><h3>Buy</h3><p>at Period B prices, in whole shares, within the budget</p></div>
+    <div><h3>Get scored</h3><p>on a later date that we cannot see</p></div>
+    <div><h3>Learn</h3><p>only from two anonymised snapshots, Period A and Period B</p></div>
+  </div>
+  <h3 class="mt">How we worked</h3>
+  <ol class="pipe"><li><b>Aakarsh</b>Data audit</li><li><b>Kashan</b>Metrics</li><li><b>Nachiket</b>Signals</li><li><b>Aaryan</b>Portfolio</li><li><b>Akul</b>Review</li><li><b>Sumit</b>Risk and submission</li></ol>
+</section>
+
+<section class="gap" data-who="Aakarsh" data-job="Data audit">
+  <h2>The two files are exactly one year apart</h2>
+  <div class="chart wide" id="c-time"></div>
+  <div class="three">
+    <div><h3>1,889 of 2,012</h3><p>companies have Period B’s Q-4 sales equal to Period A’s Q-0 sales</p></div>
+    <div><h3>612 columns</h3><p>in each file, and every AM-ID matches one to one</p></div>
+    <div><h3>No filling in</h3><p>of missing values. A blank stays unknown</p></div>
+  </div>
+</section>
+
+<section data-who="Aakarsh" data-job="Data audit">
+  <h2>Tiny companies look like winners because the losers are missing</h2>
+  <div class="side">
+    <div>
+      <p>No company in the file is below ₹100&nbsp;Cr at Period B. Small companies that shrank are simply not there.</p>
+      <div class="nums"><div><b class="r">+102%</b><span>median return, under ₹100&nbsp;Cr at Period A</span></div><div><b>−5.4%</b><span>median return, ₹300&nbsp;Cr and above</span></div></div>
+      <p><strong>So we use only companies of ₹300&nbsp;Cr and above:</strong> 1,552 to learn from at Period A and 1,583 to buy from at Period B.</p>
+      <p class="note">This reduces survivor bias. It does not remove it.</p>
+    </div>
+    <div class="chart" id="c-scatter"></div>
+  </div>
+</section>
+
+<section data-who="Kashan" data-job="Metric selection">
+  <h2>We tested 22 metrics and kept six signals</h2>
+  <div class="steps">
+    <div><b>22</b><h3>metrics tested</h3><p>on the clean Period A companies, each ranked inside its own sector</p></div>
+    <div><b>19</b><h3>after merging overlaps</h3><p>three momentum measures became one score, and two valuation measures became one</p></div>
+    <div><b>6</b><h3>kept with a clear role</h3><p>the other 13 were rejected as standalone signals</p></div>
+  </div>
+  <div class="roles">
+    <div class="b"><h3>Selectors: what to buy</h3><p>Latest-quarter sales growth</p><p>Margin stability</p><p>Valuation</p></div>
+    <div class="r"><h3>Vetoes: what to avoid</h3><p>Momentum</p><p>Five-year cash conversion</p><p>Three-month volatility</p></div>
+  </div>
+</section>
+
+<section data-who="Kashan" data-job="Metric selection">
+  <h2>The evidence drops sharply after the sixth signal</h2>
+  <div class="side wide-r">
+    <div>
+      <p>Each bar is the return of the best fifth of companies minus the worst fifth, against sector peers.</p>
+      <p>The sixth signal has 4.2 points. The seventh has 1.5.</p>
+      <p><strong>The famous forensic scores ranked the wrong way round.</strong> In this one year, the best Piotroski, Altman and Beneish scores did worse than the weakest.</p>
+      <ul class="key"><li class="b">Selector</li><li class="r">Veto</li><li class="n">Rejected</li></ul>
+    </div>
+    <div class="chart" id="c-spread"></div>
+  </div>
+</section>
+
+<section data-who="Nachiket" data-job="Signals and score">
+  <h2>Three signals pick winners and three warn us off</h2>
+  <p class="lead">Return against sector peers, in percentage points, Period A to B</p>
+  <div class="chart wide" id="c-roles"></div>
+</section>
+
+<section data-who="Nachiket" data-job="Signals and score">
+  <h2>One score to rank stocks, one rule to reject them</h2>
+  <div class="half">
+    <div>
+      <h3>Confidence score</h3>
+      <p>Average of three sector ranks. Example: <span class="nw">AM-1087</span></p>
+      <div class="chart" id="c-score"></div>
+      <p class="note">A rank against peers, not a probability of profit.</p>
+    </div>
+    <div>
+      <h3>Two or more red flags and the stock is out</h3>
+      <p>A flag is the lowest 20% on a veto signal. Period A results:</p>
+      <table><tr><th>Flags</th><th>Companies</th><th>Median return</th><th>Lost money</th></tr><tr><td>None</td><td>839</td><td>−0.4%</td><td>50%</td></tr><tr class="r"><td>Two or more</td><td>145</td><td>−19.3%</td><td>66%</td></tr><tr class="r"><td>All three</td><td>9</td><td>−45.2%</td><td>100%</td></tr></table>
+    </div>
+  </div>
+</section>
+
+<section data-who="Aaryan" data-job="Portfolio and validation">
+  <h2>From 2,012 companies to 40 candidates</h2>
+  <p class="lead">Period B data only. Each bar is the number of companies still in.</p>
+  <div class="chart wide" id="c-funnel"></div>
+</section>
+
+<section data-who="Aaryan" data-job="Portfolio and validation">
+  <h2>We chose the best 40 that could still match the market’s risk</h2>
+  <div class="half">
+    <div>
+      <h3>Portfolio beta each list can reach</h3>
+      <div class="chart" id="c-beta"></div>
+      <p>The 40 highest scores could not reach beta 1. We solved for the best 40 that could. 32 names stayed, and average confidence moved only from 83.1 to 82.1.</p>
+    </div>
+    <div>
+      <h3>Then an optimiser set the weights</h3>
+      <dl><div><dt>Each stock</dt><dd>0.5% to 5%</dd></div><div><dt>Each sector</dt><dd>20% at most</dd></div><div><dt>Portfolio beta</dt><dd>1.0001</dd></div><div><dt>Invested, whole shares</dt><dd>₹9,99,984.05</dd></div><div><dt>Cash left</dt><dd>₹15.95</dd></div></dl>
+    </div>
+  </div>
+</section>
+
+<section data-who="Aaryan" data-job="Portfolio and validation">
+  <h2>The same method beat the average company on Period A</h2>
+  <div class="side">
+    <div>
+      <div class="nums"><div><b class="b">+5.28%</b><span>our 40-stock method</span></div><div><b>+3.38%</b><span>average eligible company</span></div></div>
+      <p>We then re-ran our method on 60 random samples of the companies. Its average return was +6.48%. Four runs lost money and none passed +30%.</p>
+      <p>All 90 independent recalculation checks passed.</p>
+      <p class="note">The signals were chosen on this same year, so this is a sanity check and not proof.</p>
+    </div>
+    <div class="chart" id="c-hist"></div>
+  </div>
+</section>
+
+<section data-who="Akul" data-job="Shortlist and review">
+  <h2>We kept the 24 stocks that score above 80</h2>
+  <p class="lead">Confidence of the 40 candidates, highest to lowest. 24 stay and 16 go.</p>
+  <div class="chart wide" id="c-rank"></div>
+</section>
+
+<section data-who="Akul" data-job="Shortlist and review">
+  <h2>The 16 cuts freed 62% of the money, and we placed it by hand</h2>
+  <p class="lead">Weight in %. The limit was about 10% a stock, with one exception at 13%. The six largest all have beta below 1.27.</p>
+  <div class="chart wide" id="c-weights"></div>
+</section>
+
+<section data-who="Sumit" data-job="Risk and closing">
+  <h2>The final portfolio: 24 stocks in 13 sectors</h2>
+  <div class="side">
+    <div><dl><div><dt>Invested</dt><dd>₹9,99,863.20</dd></div><div><dt>Cash left</dt><dd>₹136.80</dd></div><div><dt>Weighted confidence</dt><dd>85.6</dd></div><div><dt>Portfolio beta</dt><dd>1.25</dd></div><div><dt>In the six largest stocks</dt><dd>62%</dd></div></dl></div>
+    <div><h3 style="margin-bottom:1.8rem">Weight by sector, %</h3><div class="chart" id="c-sector"></div></div>
+  </div>
+</section>
+
+<section data-who="Sumit" data-job="Risk and closing">
+  <h2>We gained confidence and accepted more risk</h2>
+  <table class="big"><tr><th></th><th>40-stock candidate</th><th>Final 24</th></tr><tr><td>Weighted confidence</td><td>79.0</td><td class="b">85.6</td></tr><tr><td>Portfolio beta</td><td>1.00</td><td class="r">1.25</td></tr><tr><td>Largest position</td><td>5.0%</td><td class="r">13.0%</td></tr><tr><td>Effective number of stocks</td><td>24.4</td><td class="r">12.9</td></tr><tr><td>Sectors</td><td>16</td><td class="r">13</td></tr></table>
+</section>
+
+<section data-who="Sumit" data-job="Risk and closing">
+  <h2>AI wrote most of the code, and we made the decisions</h2>
+  <table class="ai"><tr><th>What AI produced</th><th>What we decided</th></tr><tr><td>A first screen that favoured tiny companies</td><td>Our audit traced it to the ₹100&nbsp;Cr line, so we set the ₹300&nbsp;Cr floor</td></tr><tr><td>A machine-learning portfolio</td><td>We replaced it with six signals we can explain</td></tr><tr><td>A 40-stock portfolio at beta 1</td><td>We cut it to 24 and set the final weights ourselves</td></tr></table>
+  <p class="note">The prompt log is part of our submission.</p>
+</section>
+
+<section data-who="Sumit" data-job="Risk and closing">
+  <h2>2,012 companies, and 24 we can explain</h2>
+  <div class="half">
+    <div><h3>Checked</h3><ul class="plain"><li>Within budget, at Period B prices</li><li>Whole, positive units of 24 valid AM-IDs</li><li>Equal score shares for all six members</li></ul></div>
+    <div><h3>Not claimed</h3><ul class="plain"><li>That confidence predicts profit</li><li>That one year of history proves a method</li><li>That beta 1.25 is low risk</li></ul></div>
+  </div>
+  <p class="thanks">Thank you. Your questions, please.</p>
+</section>
+
+<section data-who="Backup" data-job="For questions">
+  <h2 class="s">All 24 holdings</h2>
+  <div class="half tight" id="c-hold"></div>
+</section>
+
+</main>
+<footer><span id="who"></span><span id="num"></span></footer>
+<noscript>This presentation needs JavaScript.</noscript>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
