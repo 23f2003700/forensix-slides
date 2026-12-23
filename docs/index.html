@@ -23,15 +23,15 @@
   <div><div class="chart" id="c-cover"></div><p class="note">2,012 companies. We chose 24.</p></div>
 </section>
 
-<section class="brief" data-who="Sumit" data-job="Opening">
-  <h2>₹10,00,000 to invest across 2,012 companies with no names</h2>
+<section class="brief" data-who="Sumit" data-job="Our approach">
+  <h2>We learned on Period A, then bought on Period B</h2>
+  <ol class="pipe"><li><b>Aakarsh</b>Data audit</li><li><b>Kashan</b>Metrics</li><li><b>Nachiket</b>Signals</li><li><b>Aaryan</b>Portfolio</li><li><b>Akul</b>Review</li><li><b>Sumit</b>Risk</li></ol>
+  <h3 class="mt">Three rules we set for ourselves</h3>
   <div class="three">
-    <div><h3>Buy</h3><p>at Period B prices, in whole shares, within the budget</p></div>
-    <div><h3>Get scored</h3><p>on a later date that we cannot see</p></div>
-    <div><h3>Learn</h3><p>only from two anonymised snapshots, Period A and Period B</p></div>
+    <div><h3>Compare like with like</h3><p>Every company is ranked only against its own sector</p></div>
+    <div><h3>Test before trusting</h3><p>A metric is used only if it worked on Period A</p></div>
+    <div><h3>Two separate jobs</h3><p>Three signals pick stocks, and three others can only remove them</p></div>
   </div>
-  <h3 class="mt">How we worked</h3>
-  <ol class="pipe"><li><b>Aakarsh</b>Data audit</li><li><b>Kashan</b>Metrics</li><li><b>Nachiket</b>Signals</li><li><b>Aaryan</b>Portfolio</li><li><b>Akul</b>Review</li><li><b>Sumit</b>Risk and submission</li></ol>
 </section>
 
 <section class="gap" data-who="Aakarsh" data-job="Data audit">
@@ -147,15 +147,21 @@
 </section>
 
 <section data-who="Akul" data-job="Shortlist and review">
-  <h2>The 16 cuts freed 62% of the money, and we placed it by hand</h2>
-  <p class="lead">Weight in %. The limit was about 10% a stock, with one exception at 13%. The six largest all have beta below 1.27.</p>
+  <h2>We limited each stock to about 10%, with one exception</h2>
+  <p class="lead">Weight in %, set after the review using market cap, beta and confidence</p>
   <div class="chart wide" id="c-weights"></div>
+  <h3 class="why">Why AM-3477 is at 13%: the only one of 962 screened stocks that passes all three</h3>
+  <div class="three small">
+    <div><h3>Beta below 1</h3><p>0.84, so it moves less than the market</p></div>
+    <div><h3>No red flag</h3><p>AM-2723 and AM-5972 are also calm, but each has one</p></div>
+    <div><h3>Confidence above 80</h3><p>81.1, with sales growth ahead of 98% of its sector</p></div>
+  </div>
 </section>
 
 <section data-who="Sumit" data-job="Risk and closing">
   <h2>The final portfolio: 24 stocks in 13 sectors</h2>
   <div class="side">
-    <div><dl><div><dt>Invested</dt><dd>₹9,99,863.20</dd></div><div><dt>Cash left</dt><dd>₹136.80</dd></div><div><dt>Weighted confidence</dt><dd>85.6</dd></div><div><dt>Portfolio beta</dt><dd>1.25</dd></div><div><dt>In the six largest stocks</dt><dd>62%</dd></div></dl></div>
+    <div><dl class="sub"><div><dt>Invested<small>₹136.80 left in cash</small></dt><dd>₹9,99,863.20</dd></div><div><dt>Weighted confidence<small>average score, weighted by money invested</small></dt><dd>85.6</dd></div><div><dt>Portfolio beta<small>the market is 1</small></dt><dd>1.25</dd></div><div><dt>Six largest stocks<small>₹6.2 lakh of our ₹10 lakh is in these six</small></dt><dd>62%</dd></div></dl></div>
     <div><h3 style="margin-bottom:1.8rem">Weight by sector, %</h3><div class="chart" id="c-sector"></div></div>
   </div>
 </section>
@@ -163,19 +169,26 @@
 <section data-who="Sumit" data-job="Risk and closing">
   <h2>We gained confidence and accepted more risk</h2>
   <table class="big"><tr><th></th><th>40-stock candidate</th><th>Final 24</th></tr><tr><td>Weighted confidence</td><td>79.0</td><td class="b">85.6</td></tr><tr><td>Portfolio beta</td><td>1.00</td><td class="r">1.25</td></tr><tr><td>Largest position</td><td>5.0%</td><td class="r">13.0%</td></tr><tr><td>Effective number of stocks</td><td>24.4</td><td class="r">12.9</td></tr><tr><td>Sectors</td><td>16</td><td class="r">13</td></tr></table>
+  <p class="eff"><strong>Effective number of stocks</strong> = 1 ÷ (sum of squared weights). Our 24 unequal positions are as spread out as 12.9 equal ones. It is a calculated measure, not a count, so it has decimals.</p>
 </section>
 
 <section data-who="Sumit" data-job="Risk and closing">
-  <h2>AI wrote most of the code, and we made the decisions</h2>
-  <table class="ai"><tr><th>What AI produced</th><th>What we decided</th></tr><tr><td>A first screen that favoured tiny companies</td><td>Our audit traced it to the ₹100&nbsp;Cr line, so we set the ₹300&nbsp;Cr floor</td></tr><tr><td>A machine-learning portfolio</td><td>We replaced it with six signals we can explain</td></tr><tr><td>A 40-stock portfolio at beta 1</td><td>We cut it to 24 and set the final weights ourselves</td></tr></table>
-  <p class="note">The prompt log is part of our submission.</p>
+  <h2>What our work shows, stage by stage</h2>
+  <table class="con"><tr><th></th><th>Method</th><th>Conclusion</th></tr>
+  <tr><td>Aakarsh</td><td>Size floor of ₹300&nbsp;Cr</td><td>The +102% gain of tiny companies came from missing losers</td></tr>
+  <tr><td>Kashan</td><td>Best fifth against worst fifth, by sector</td><td>22 metrics came down to six signals that worked</td></tr>
+  <tr><td>Nachiket</td><td>Three selectors, three vetoes</td><td>Two or more red flags meant a median loss of 19.3%</td></tr>
+  <tr><td>Aaryan</td><td>Integer programme, then weight optimiser</td><td>Reaching beta 1 cost only one point of confidence</td></tr>
+  <tr><td>Akul</td><td>Confidence cut at 80, weights reset</td><td>Weighted confidence rose from 79.0 to 85.6</td></tr>
+  <tr><td>Sumit</td><td>Beta, concentration and sector checks</td><td>Beta rose to 1.25, and the largest sector is 17%</td></tr></table>
 </section>
 
 <section data-who="Sumit" data-job="Risk and closing">
-  <h2>2,012 companies, and 24 we can explain</h2>
-  <div class="half">
-    <div><h3>Checked</h3><ul class="plain"><li>Within budget, at Period B prices</li><li>Whole, positive units of 24 valid AM-IDs</li><li>Equal score shares for all six members</li></ul></div>
-    <div><h3>Not claimed</h3><ul class="plain"><li>That confidence predicts profit</li><li>That one year of history proves a method</li><li>That beta 1.25 is low risk</li></ul></div>
+  <h2>Three choices we are ready to defend</h2>
+  <div class="steps hook">
+    <div><b>−4.5</b><h3>We dropped the famous fraud score</h3><p>Companies that looked cleanest on Beneish did 4.5 points worse than the most suspicious ones</p></div>
+    <div><b>+12.8</b><h3>We never buy on our strongest signal</h3><p>Momentum had the widest gap of all, yet we use it only to reject stocks</p></div>
+    <div><b>0.96 | 1.72</b><h3>We hold two portfolios in one</h3><p>Six calm stocks carry 62% of the money at beta 0.96. The other 18 run at 1.72</p></div>
   </div>
   <p class="thanks">Thank you. Your questions, please.</p>
 </section>

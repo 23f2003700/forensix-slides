@@ -52,9 +52,9 @@ const F = D.H.slice(0, 24).sort((a, b) => b.w - a.w);
   s += line(0, 520, 1420, 520, INK, 2) + text(20 + 11.5 * 35.4, 558, '24 kept', 'middle', 'l') + text(20 + 31.5 * 35.4, 558, '16 removed', 'middle', 'l') + text(0, 558, 'Axis starts at 60', 'start', 's'); put('rank', 1420, 570, s);
 }
 { // weights before and after
-  const k = 32, y0 = 450; let s = rect(880, 8, 22, 22, '#C9CFDB') + text(912, 27, 'Optimiser weight') + rect(1130, 8, 22, 22, G) + text(1162, 27, 'Final weight');
-  F.forEach((h, i) => { const x = 4 + i * 59.4; s += rect(x, y0 - h.cw * k, 22, h.cw * k, '#C9CFDB') + rect(x + 24, y0 - h.w * k, 26, h.w * k, G) + text(x + 37, y0 - h.w * k - 9, h.w.toFixed(1), 'middle', 'h') + `<text x="${(x + 25).toFixed(1)}" y="${y0 + 28}" text-anchor="middle" class="s" style="font-size:18px">${h.id.slice(3)}</text>`; });
-  s += line(0, y0, 1420, y0, INK, 2) + text(0, y0 + 64, 'AM-ID', 'start', 's'); put('weights', 1420, 520, s);
+  const k = 25, y0 = 350; let s = line(0, y0 - 10 * k, 1420, y0 - 10 * k, INK, 2, 'stroke-dasharray="7 7"') + text(1420, y0 - 10 * k - 12, '10% limit', 'end', 'h') + rect(880, 8, 22, 22, '#C9CFDB') + text(912, 27, 'Before review') + rect(1130, 8, 22, 22, G) + text(1162, 27, 'After review');
+  F.forEach((h, i) => { const x = 4 + i * 59.4; s += rect(x, y0 - h.cw * k, 22, h.cw * k, '#C9CFDB') + rect(x + 24, y0 - h.w * k, 26, h.w * k, G) + text(x + 37, y0 - h.w * k + (i === 5 ? 24 : -9), h.w.toFixed(1), 'middle', 'h') + `<text x="${(x + 25).toFixed(1)}" y="${y0 + 28}" text-anchor="middle" class="s" style="font-size:18px">${h.id.slice(3)}</text>`; });
+  s += line(0, y0, 1420, y0, INK, 2); put('weights', 1420, 385, s);
 }
 { // sectors
   const m = {}; F.forEach(h => m[h.sec] = (m[h.sec] || 0) + h.w); const a = Object.entries(m).sort((p, q) => q[1] - p[1]); let s = ''; a.forEach(([n, v], i) => { const y = i * 42; s += text(370, y + 26, n.replace('Automobile and Auto Components', 'Automobile and components'), 'end') + rect(388, y + 4, v * 21, 30, B) + text(388 + v * 21 + 10, y + 27, v.toFixed(1), 'start', 'h'); }); put('sector', 830, a.length * 42, s);
