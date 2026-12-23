@@ -53,7 +53,8 @@ const F = D.H.slice(0, 24).sort((a, b) => b.w - a.w);
 }
 { // weights before and after
   const k = 25, y0 = 350; let s = line(0, y0 - 10 * k, 1420, y0 - 10 * k, INK, 2, 'stroke-dasharray="7 7"') + text(1420, y0 - 10 * k - 12, '10% limit', 'end', 'h') + rect(880, 8, 22, 22, '#C9CFDB') + text(912, 27, 'Before review') + rect(1130, 8, 22, 22, G) + text(1162, 27, 'After review');
-  F.forEach((h, i) => { const x = 4 + i * 59.4; s += rect(x, y0 - h.cw * k, 22, h.cw * k, '#C9CFDB') + rect(x + 24, y0 - h.w * k, 26, h.w * k, G) + text(x + 37, y0 - h.w * k + (i === 5 ? 24 : -9), h.w.toFixed(1), 'middle', 'h') + `<text x="${(x + 25).toFixed(1)}" y="${y0 + 28}" text-anchor="middle" class="s" style="font-size:18px">${h.id.slice(3)}</text>`; });
+  F.forEach((h, i) => { const x = i * 59.4, t = (cx, y, v, c, z) => `<text x="${cx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="${c}" style="font-size:${z}px">${v}</text>`;
+    s += rect(x, y0 - h.cw * k, 25, h.cw * k, '#C9CFDB') + rect(x + 27, y0 - h.w * k, 27, h.w * k, G) + t(x + 12.5, y0 - h.cw * k - 7, h.cw.toFixed(1), 's', 16) + t(x + 40.5, y0 - h.w * k + (i === 5 ? 22 : -7), h.w.toFixed(1), 'h', 18) + t(x + 27, y0 + 28, h.id.slice(3), 's', 18); });
   s += line(0, y0, 1420, y0, INK, 2); put('weights', 1420, 385, s);
 }
 { // sectors
