@@ -7,7 +7,7 @@
 <meta name="description" content="Team 02 Forensix, Financial Forensics project, IIT Madras">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/iitm.svg">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <main id="deck">
@@ -40,7 +40,7 @@
   <div class="three">
     <div><h3>1,889 of 2,012</h3><p>companies have Period B’s Q-4 sales equal to Period A’s Q-0 sales</p></div>
     <div><h3>612 columns</h3><p>in each file, and every AM-ID matches one to one</p></div>
-    <div><h3>449 stocks removed</h3><p>at Period B for missing data. We never fill in a blank</p></div>
+    <div><h3>411 stocks removed</h3><p>at Period B for missing data. We never fill in a blank</p></div>
   </div>
 </section>
 
@@ -118,11 +118,11 @@
     <div>
       <h3>Portfolio beta each list can reach</h3>
       <div class="chart" id="c-beta"></div>
-      <p>The 40 highest scores cannot reach beta 1. We solved for the best 40 that can. 32 names stayed, and average confidence moved only from 83.1 to 82.1.</p>
+      <p>Both lists hold at most six stocks a sector. The top 40 cannot reach beta 1, so we solved for the best 40 that can. 32 names stayed, and average confidence fell only from 83.1 to 82.1.</p>
     </div>
     <div>
       <h3>Then an optimiser set the weights</h3>
-      <dl><div><dt>Each stock</dt><dd>0.5% to 5%</dd></div><div><dt>Each sector</dt><dd>20% at most</dd></div><div><dt>Portfolio beta, whole shares</dt><dd>1.0001</dd></div><div><dt>Invested, whole shares</dt><dd>₹9,99,984.05</dd></div></dl>
+      <dl><div><dt>Each stock</dt><dd>0.5% to 5%</dd></div><div><dt>Each sector, at most</dt><dd>20% and 6 stocks</dd></div><div><dt>Portfolio beta, whole shares</dt><dd>1.0001</dd></div><div><dt>Invested, whole shares</dt><dd>₹9,99,984.05</dd></div></dl>
     </div>
   </div>
   <div class="eq">
@@ -136,16 +136,20 @@
   <p class="note">w is our weight, s the confidence score ÷ 100, m the market-cap weight and β the beta of each stock.</p>
 </section>
 
-<section data-who="Aaryan" data-job="Portfolio and validation">
+<section class="opt" data-who="Aaryan" data-job="Portfolio and validation">
   <h2>The same method beat the average company on Period A</h2>
-  <div class="side">
+  <div class="half">
     <div>
+      <h3>Our method, one year earlier</h3>
       <div class="nums"><div><b class="b">+5.28%</b><span>our 40-stock method</span></div><div><b>+3.38%</b><span>average eligible company</span></div></div>
-      <p>We then re-ran our method on 60 random samples of the companies. Its average return was +6.48%. Four runs lost money and none passed +30%.</p>
-      <p>All 90 independent recalculation checks passed.</p>
+      <p>We then re-ran it on 60 random samples of the companies.</p>
+      <dl><div><dt>Our method, average of 60</dt><dd>+6.48%</dd></div><div><dt>Average company in the samples</dt><dd>+3.73%</dd></div><div><dt>Runs that beat their own sample</dt><dd>39 of 60</dd></div><div><dt>Runs that lost money</dt><dd>4 of 60</dd></div></dl>
       <p class="note">The signals were chosen on this same year, so this is a sanity check and not proof.</p>
     </div>
-    <div class="chart" id="c-hist"></div>
+    <div>
+      <h3>Return of our method in each sample</h3>
+      <div class="chart" id="c-hist"></div>
+    </div>
   </div>
 </section>
 
@@ -212,7 +216,7 @@
 </main>
 <footer><span id="who"></span><span id="num"></span></footer>
 <noscript>This presentation needs JavaScript.</noscript>
-<script src="data.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="data.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

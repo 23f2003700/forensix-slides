@@ -36,21 +36,21 @@ const F = D.H.slice(0, 24).sort((a, b) => b.w - a.w);
   let s = ''; [['Growth', 59.4], ['Quality', 84.2], ['Value', 96.3], ['Confidence', 80.0]].forEach(([n, v], i) => { const y = i * 84 + (i === 3 ? 22 : 0), c = i === 3 ? G : B; s += text(0, y + 32, n, 'start', i === 3 ? 'l' : '') + rect(170, y + 6, 420, 36, '#EDF0F5') + rect(170, y + 6, v * 4.2, 36, c) + text(660, y + 33, v.toFixed(1), 'end', 'l'); }); s += line(0, 260, 660, 260, INK, 2); put('score', 665, 330, s);
 }
 { // funnel: heights are to scale
-  const T = [['Worth ₹300 Cr', 'or more'], ['Data complete', 'for all our scores'], ['At most', 'one red flag'], ['Trade ₹0.25 Cr', 'or more a day'], ['One share costs', '₹25,000 or less'], ['Best scores with', 'beta 1 in reach']], N = [2012, 1583, 1134, 1013, 969, 962, 40], x = i => 140 + i * 213.3, cy = 275, h = v => v / 2012 * 175; let s = '';
+  const T = [['Worth ₹300 Cr', 'or more'], ['At most', 'one red flag'], ['Data complete', 'for all our scores'], ['Trade ₹0.25 Cr', 'or more a day'], ['One share costs', '₹25,000 or less'], ['Best scores with', 'beta 1 in reach']], N = [2012, 1583, 1424, 1013, 969, 962, 40], x = i => 130 + i * 215, cy = 280, h = v => v / 2012 * 175; let s = '';
   T.forEach((t, i) => { const a = N[i], b = N[i + 1], X = x(i), Y = x(i + 1);
-    s += `<polygon points="${X},${cy - h(a)} ${Y},${(cy - h(b)).toFixed(1)} ${Y},${(cy + h(b)).toFixed(1)} ${X},${cy + h(a)}" fill="${B}" fill-opacity="${[1, .86, .74, .63, .53, .44][i]}"/>` + line(Y, 66, Y, 545, LINE, 2) + text(Y - 12, 24, t[0], 'end', 's') + text(Y - 12, 52, t[1], 'end', 's') + text(Y - 12, 505, b.toLocaleString('en-IN'), 'end', 'big') + text(Y - 12, 538, (b / 20.12).toFixed(1) + '%', 'end', 's'); });
-  s += rect(x(6) - 5, cy - 10, 10, 20, G) + text(118, cy + 6, '2,012', 'end', 'big') + text(118, cy + 38, 'companies', 'end', 's'); put('funnel', 1425, 560, s);
+    s += `<polygon points="${X},${cy - h(a)} ${Y},${(cy - h(b)).toFixed(1)} ${Y},${(cy + h(b)).toFixed(1)} ${X},${cy + h(a)}" fill="${B}" fill-opacity="${[1, .86, .74, .63, .53, .44][i]}"/>` + line(Y, 66, Y, 555, LINE, 2) + text(Y - 12, 24, t[0], 'end', 's') + text(Y - 12, 52, t[1], 'end', 's') + text(Y - 12, 515, b.toLocaleString('en-IN'), 'end', 'big') + text(Y - 12, 549, (b / 20.12).toFixed(1) + '%', 'end', 's'); });
+  s += rect(x(6) - 10, cy - 10, 10, 20, G) + text(0, cy + 6, '2,012', 'start', 'big') + text(0, cy + 38, 'companies', 'start', 's'); put('funnel', 1420, 560, s);
 }
 { // beta ranges, values from B/summary.json
-  const x = v => 20 + (v - .8) / 1.2 * 620; let s = '';
+  const x = v => 24 + (v - .8) / 1.2 * 617; let s = '';
   [['Top 40 by score', 1.2447, 1.9136, M, '1.24', '1.91'], ['Our 40', .98, 1.7671, B, '0.98', '1.77']].forEach(([n, a, b, c, p, q], i) => { const y = 48 + i * 74; s += rect(x(a), y, x(b) - x(a), 50, c) + text(x(a) - 10, y + 33, p, 'end', 'h') + text(x(b) + 10, y + 33, q, 'start', 'h') + `<text x="${((x(a) + x(b)) / 2).toFixed(1)}" y="${y + 33}" text-anchor="middle" class="h" style="fill:${i ? '#fff' : INK}">${n}</text>`; });
-  s += line(x(1), 26, x(1), 208, INK, 3) + text(x(1), 16, 'Beta 1, the market', 'middle', 'h') + line(x(.8), 208, x(2), 208, INK, 2);
+  s += line(x(1), 26, x(1), 208, INK, 3) + text(x(1), 16, 'Beta 1, the market', 'middle', 'h') + line(0, 208, 665, 208, INK, 2);
   [.8, 1, 1.2, 1.4, 1.6, 1.8, 2].forEach(v => { s += line(x(v), 208, x(v), 215, INK, 2) + text(x(v), 238, v.toFixed(1), 'middle', 's'); }); put('beta', 665, 245, s);
 }
 { // 60 samples
-  const c = {}; let s = ''; const x = r => 30 + (r + 4) / 22 * 740, W = 740 / 11, y0 = 500;
-  [...D.C].sort((a, b) => a - b).forEach(r => { const b = Math.floor(r / 2) * 2; c[b] = (c[b] || 0) + 1; }); for (const b in c) { const v = +b; s += rect(x(v) + 2, y0 - c[b] * 44, W - 4, c[b] * 44, v < 0 ? R : B) + text(x(v) + W / 2, y0 - c[b] * 44 - 10, c[b], 'middle', 'h'); }
-  s += line(20, y0, 780, y0, INK, 2); [-4, 0, 4, 8, 12, 16].forEach(v => { s += text(x(v), y0 + 30, v ? num(v, 0) + '%' : '0%', 'middle', 's'); }); s += text(400, y0 + 68, 'Return of each sample; bar height is the number of samples', 'middle', 's'); put('hist', 800, 575, s);
+  const c = {}, x = r => 24 + (r + 4) / 22 * 617, W = 617 / 11, y0 = 487, k = 44; let s = '';
+  [...D.C].forEach(r => { const b = Math.floor(r / 2) * 2; c[b] = (c[b] || 0) + 1; }); for (const b in c) { const v = +b; s += rect(x(v) + 2, y0 - c[b] * k, W - 4, c[b] * k, v < 0 ? R : B) + text(x(v) + W / 2, y0 - c[b] * k - 9, c[b], 'middle', 'h'); }
+  s += line(0, y0, 665, y0, INK, 2); [-4, 0, 4, 8, 12, 16].forEach(v => { s += text(x(v), y0 + 28, v ? num(v, 0) + '%' : '0%', 'middle', 's'); }); s += text(332, y0 + 62, 'Bar height is the number of samples, 60 in all', 'middle', 's'); put('hist', 665, 555, s);
 }
 { // ranked confidence
   const r = [...D.H].sort((a, b) => b.s - a.s), y = v => 520 - (v - 60) * 13.6; let s = line(0, y(80), 1420, y(80), INK, 2, 'stroke-dasharray="7 7"') + text(1420, y(80) - 12, 'Confidence 80', 'end', 'h');
