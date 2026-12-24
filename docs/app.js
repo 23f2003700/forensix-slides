@@ -35,8 +35,11 @@ const F = D.H.slice(0, 24).sort((a, b) => b.w - a.w);
 { // confidence example
   let s = ''; [['Growth', 59.4], ['Quality', 84.2], ['Value', 96.3], ['Confidence', 80.0]].forEach(([n, v], i) => { const y = i * 84 + (i === 3 ? 22 : 0), c = i === 3 ? G : B; s += text(0, y + 32, n, 'start', i === 3 ? 'l' : '') + rect(170, y + 6, 420, 36, '#EDF0F5') + rect(170, y + 6, v * 4.2, 36, c) + text(660, y + 33, v.toFixed(1), 'end', 'l'); }); s += line(0, 260, 660, 260, INK, 2); put('score', 665, 330, s);
 }
-{ // funnel
-  let s = ''; [[2012, 'All companies'], [1583, 'Worth ₹300 Cr or more'], [1013, 'Complete scores, at most one red flag'], [969, 'Trade ₹0.25 Cr or more a day'], [962, 'One share costs ₹25,000 or less'], [40, 'Best scores with beta 1 in reach']].forEach(([v, t], i) => { const y = i * 97, w = v / 2012 * 760; s += text(480, y + 42, t, 'end') + rect(510, y + 2, w, 66, i === 5 ? G : B) + text(510 + w + 16, y + 45, v.toLocaleString('en-IN'), 'start', 'l'); }); put('funnel', 1420, 560, s);
+{ // funnel: heights are to scale
+  const T = [['Worth ₹300 Cr', 'or more'], ['Complete scores,', 'at most one red flag'], ['Trade ₹0.25 Cr', 'or more a day'], ['One share costs', '₹25,000 or less'], ['Best scores with', 'beta 1 in reach']], N = [2012, 1583, 1013, 969, 962, 40], x = i => 140 + i * 256, cy = 275, h = v => v / 2012 * 175; let s = '';
+  T.forEach((t, i) => { const a = N[i], b = N[i + 1], X = x(i), Y = x(i + 1);
+    s += `<polygon points="${X},${cy - h(a)} ${Y},${(cy - h(b)).toFixed(1)} ${Y},${(cy + h(b)).toFixed(1)} ${X},${cy + h(a)}" fill="${B}" fill-opacity="${[1, .84, .7, .57, .45][i]}"/>` + line(Y, 66, Y, 545, LINE, 2) + text(Y - 12, 24, t[0], 'end', 's') + text(Y - 12, 52, t[1], 'end', 's') + text(Y - 12, 505, b.toLocaleString('en-IN'), 'end', 'big') + text(Y - 12, 538, (b / 20.12).toFixed(1) + '%', 'end', 's'); });
+  s += rect(x(5) - 5, cy - 10, 10, 20, G) + text(118, cy + 6, '2,012', 'end', 'big') + text(118, cy + 38, 'companies', 'end', 's'); put('funnel', 1425, 560, s);
 }
 { // beta ranges
   const x = v => (v - .8) / 1.2 * 640; let s = ''; [['Top 40 by score', 1.2447, 1.9136, M, '1.24 to 1.91'], ['Our 40', .98, 1.7671, B, '0.98 to 1.77']].forEach(([n, a, b, c, t], i) => { const y = 4 + i * 116; s += text(0, y + 20, n, 'start', 'h') + text(660, y + 20, t, 'end', 'h') + rect(0, y + 34, 660, 36, '#EDF0F5') + rect(x(a), y + 34, x(b) - x(a), 36, c); }); s += line(x(1), 34, x(1), 78, INK, 3) + line(x(1), 150, x(1), 208, INK, 3) + text(x(1) + 10, 214, 'Beta 1', 'start', 'h'); put('beta', 665, 225, s);
@@ -51,10 +54,11 @@ const F = D.H.slice(0, 24).sort((a, b) => b.w - a.w);
   r.forEach((h, i) => { const x = 20 + i * 35.4, k = i < 24; s += line(x, 520, x, y(h.s), k ? G : LINE, 5) + `<circle cx="${x}" cy="${y(h.s).toFixed(1)}" r="11" fill="${k ? G : M}"/>`; if ([0, 23, 24, 39].includes(i)) s += text(x + (i === 23 ? 12 : i === 24 ? 8 : 0), y(h.s) - (i === 23 ? 34 : 20), h.s.toFixed(1), i === 23 ? 'end' : i === 24 ? 'start' : 'middle', 'h'); });
   s += line(0, 520, 1420, 520, INK, 2) + text(20 + 11.5 * 35.4, 558, '24 kept', 'middle', 'l') + text(20 + 31.5 * 35.4, 558, '16 removed', 'middle', 'l') + text(0, 558, 'Axis starts at 60', 'start', 's'); put('rank', 1420, 570, s);
 }
-{ // weights before and after
-  const k = 25, y0 = 350; let s = line(0, y0 - 10 * k, 1420, y0 - 10 * k, INK, 2, 'stroke-dasharray="7 7"') + text(1420, y0 - 10 * k - 12, '10% limit', 'end', 'h') + rect(880, 8, 22, 22, '#C9CFDB') + text(912, 27, 'Before review') + rect(1130, 8, 22, 22, G) + text(1162, 27, 'After review');
-  F.forEach((h, i) => { const x = i * 59.4, t = (cx, y, v, c, z) => `<text x="${cx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="${c}" style="font-size:${z}px">${v}</text>`;
-    s += rect(x, y0 - h.cw * k, 25, h.cw * k, '#C9CFDB') + rect(x + 27, y0 - h.w * k, 27, h.w * k, G) + t(x + 12.5, y0 - h.cw * k - 7, h.cw.toFixed(1), 's', 16) + t(x + 40.5, y0 - h.w * k + (i === 5 ? 22 : -7), h.w.toFixed(1), 'h', 18) + t(x + 27, y0 + 28, h.id.slice(3), 's', 18); });
+{ // weights: optimiser weights of the 24 scaled to 100%, then final
+  const k = 25, y0 = 350, tot = F.reduce((q, h) => q + h.cw, 0) / 100, n = v => v > 3.9 && Math.abs(v - Math.round(v)) < .05 ? Math.round(v) : v.toFixed(1);
+  let s = line(0, y0 - 10 * k, 1420, y0 - 10 * k, INK, 2, 'stroke-dasharray="7 7"') + text(1420, y0 - 10 * k - 12, '10% limit', 'end', 'h') + rect(760, 8, 22, 22, '#C9CFDB') + text(792, 27, 'Code weights, scaled to 100%') + rect(1180, 8, 22, 22, G) + text(1212, 27, 'Final weights');
+  F.forEach((h, i) => { const x = i * 59.4, g = h.cw / tot, t = (cx, y, v, c, z) => `<text x="${cx.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" class="${c}" style="font-size:${z}px">${v}</text>`;
+    s += rect(x, y0 - g * k, 25, g * k, '#C9CFDB') + rect(x + 27, y0 - h.w * k, 27, h.w * k, G) + t(x + (i ? 12.5 : 9), y0 - g * k - 7, g.toFixed(1), 's', 16) + t(x + (i ? 40.5 : 43), y0 - h.w * k - 7, n(h.w), 'h', 18) + t(x + 27, y0 + 28, h.id.slice(3), 's', 18); });
   s += line(0, y0, 1420, y0, INK, 2); put('weights', 1420, 385, s);
 }
 { // sectors

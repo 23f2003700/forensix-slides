@@ -42,3 +42,4 @@ footer{bottom:calc(50dvh - 45rem);height:7rem;padding:0 9rem;display:flex;align-
 .six{display:grid;grid-template-columns:repeat(3,1fr);gap:3.6rem 5rem}.six>div{border-top:.3rem solid var(--ink);padding-top:1.3rem}.six b{display:block;margin-top:.6rem;font-size:7.4rem;line-height:1;font-weight:670;letter-spacing:-.035em}.six h3{margin-top:.8rem;font-size:2.6rem}.six p{margin-top:.4rem;font-size:2.2rem;line-height:1.35;color:var(--soft)}
 section:has(.six) h2{margin-bottom:3rem}
 .half.tight{gap:3.6rem}.half .hold{font-size:1.75rem}.half .hold :is(th,td),.half .hold :is(th,td):nth-child(-n+2),.half .hold :is(th,td):first-child{padding:.95rem .75rem;border:.12rem solid #B9C1D0;font-size:1.72rem}.half .hold th:nth-child(n){background:#EAF0FA;color:var(--ink);font-weight:650;font-size:1.62rem}
+svg .big{font-size:38px;font-weight:670;fill:var(--ink);letter-spacing:-.02em}
