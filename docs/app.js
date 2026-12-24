@@ -18,7 +18,7 @@ const F = D.H.slice(0, 24).sort((a, b) => b.w - a.w);
 { // size at A against size at B
   const W = 830, H = 620, x = v => 80 + (v + .8) / 7.2 * (W - 90), y = v => H - 70 - (v - 2) / 4.4 * (H - 90); let s = '';
   D.la.forEach((a, i) => { if (a != null) s += `<circle cx="${x(a).toFixed(1)}" cy="${y(D.lb[i]).toFixed(1)}" r="3.4" fill="${a < Math.log10(300) ? R : B}" fill-opacity=".55"/>`; });
-  s += line(80, y(2), W, y(2), INK, 2.5) + text(W, y(2) - 14, 'Nobody below ₹100 Cr at Period B', 'end', 'h') + line(x(Math.log10(300)), 20, x(Math.log10(300)), y(2), INK, 2, 'stroke-dasharray="7 7"') + text(x(Math.log10(300)) - 12, 36, 'Our ₹300 Cr floor', 'end', 'h');
+  s += line(80, y(2), W, y(2), INK, 2.5) + text(W, y(2) - 14, 'Nobody below ₹100 Cr at Period B', 'end', 'h') + line(x(Math.log10(300)), 20, x(Math.log10(300)), y(2), INK, 2, 'stroke-dasharray="7 7"') + text(x(Math.log10(300)) - 12, 36, 'Our ₹300 Cr filter', 'end', 'h');
   [[0, '₹1 Cr'], [2, '₹100 Cr'], [4, '₹10,000 Cr'], [6, '₹10 lakh Cr']].forEach(([v, t]) => { s += text(x(v), y(2) + 28, t, 'middle', 's'); }); s += text((80 + W) / 2, y(2) + 60, 'Company size at Period A', 'middle', 's') + `<text class="s" text-anchor="middle" transform="translate(56 ${H / 2 - 30}) rotate(-90)">Company size at Period B</text>`; put('scatter', W, H, s);
 }
 { // spread of 19 scores

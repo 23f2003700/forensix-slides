@@ -7,7 +7,7 @@
 <meta name="description" content="Team 02 Forensix, Financial Forensics project, IIT Madras">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/iitm.svg">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <main id="deck">
@@ -40,18 +40,25 @@
   <div class="three">
     <div><h3>1,889 of 2,012</h3><p>companies have Period B’s Q-4 sales equal to Period A’s Q-0 sales</p></div>
     <div><h3>612 columns</h3><p>in each file, and every AM-ID matches one to one</p></div>
-    <div><h3>411 stocks removed</h3><p>at Period B for missing data. We never fill in a blank</p></div>
+    <div><h3>16% of cells are empty</h3><p>at Period B, so some stocks have missing data</p></div>
   </div>
 </section>
 
 <section data-who="Aakarsh" data-job="Data audit">
-  <h2>Tiny companies look like winners because the losers are missing</h2>
-  <div class="side">
+  <h2>We removed tiny companies and stocks with missing data</h2>
+  <div class="side filt">
     <div>
-      <p>The smallest company at Period B is worth ₹100&nbsp;Cr. Small companies that shrank below that are simply not there.</p>
-      <div class="nums"><div><b class="r">+102%</b><span>median return, under ₹100&nbsp;Cr at Period A</span></div><div><b>−5.4%</b><span>median return, ₹300&nbsp;Cr and above</span></div></div>
-      <p><strong>So we filter to companies of ₹300&nbsp;Cr and above:</strong> 1,552 to learn from at Period A and 1,583 to buy from at Period B.</p>
-      <p class="note">This reduces survivor bias. It does not remove it.</p>
+      <div>
+        <h3>Filter 1: market cap above ₹300&nbsp;Cr</h3>
+        <p>Period B’s lowest market cap is ₹100&nbsp;Cr. Companies that fell below it are missing, so tiny ones look like winners.</p>
+        <div class="nums"><div><b class="r">+102%</b><span>median return,<br>under ₹100&nbsp;Cr at Period A</span></div><div><b>−5.4%</b><span>median return,<br>above ₹300&nbsp;Cr at Period A</span></div></div>
+        <p class="res"><strong>2,012 → 1,583 companies at Period B</strong></p>
+      </div>
+      <div>
+        <h3>Filter 2: no missing data</h3>
+        <p>Some stocks have empty columns. We never guess a value, so we removed stocks that lacked data for our scores.</p>
+        <p class="res"><strong>411 stocks removed at Period B</strong></p>
+      </div>
     </div>
     <div class="chart" id="c-scatter"></div>
   </div>
@@ -216,7 +223,7 @@
 </main>
 <footer><span id="who"></span><span id="num"></span></footer>
 <noscript>This presentation needs JavaScript.</noscript>
-<script src="data.js?v=8"></script>
-<script src="app.js?v=8"></script>
+<script src="data.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
