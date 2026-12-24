@@ -7,7 +7,7 @@
 <meta name="description" content="Team 02 Forensix, Financial Forensics project, IIT Madras">
 <meta name="robots" content="noindex">
 <link rel="icon" href="assets/iitm.svg">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <main id="deck">
@@ -40,7 +40,7 @@
   <div class="three">
     <div><h3>1,889 of 2,012</h3><p>companies have Period B’s Q-4 sales equal to Period A’s Q-0 sales</p></div>
     <div><h3>612 columns</h3><p>in each file, and every AM-ID matches one to one</p></div>
-    <div><h3>No filling in</h3><p>of missing values. A blank stays unknown</p></div>
+    <div><h3>449 stocks removed</h3><p>at Period B for missing data. We never fill in a blank</p></div>
   </div>
 </section>
 
@@ -48,9 +48,9 @@
   <h2>Tiny companies look like winners because the losers are missing</h2>
   <div class="side">
     <div>
-      <p>No company in the file is below ₹100&nbsp;Cr at Period B. Small companies that shrank are simply not there.</p>
+      <p>The smallest company at Period B is worth ₹100&nbsp;Cr. Small companies that shrank below that are simply not there.</p>
       <div class="nums"><div><b class="r">+102%</b><span>median return, under ₹100&nbsp;Cr at Period A</span></div><div><b>−5.4%</b><span>median return, ₹300&nbsp;Cr and above</span></div></div>
-      <p><strong>So we use only companies of ₹300&nbsp;Cr and above:</strong> 1,552 to learn from at Period A and 1,583 to buy from at Period B.</p>
+      <p><strong>So we filter to companies of ₹300&nbsp;Cr and above:</strong> 1,552 to learn from at Period A and 1,583 to buy from at Period B.</p>
       <p class="note">This reduces survivor bias. It does not remove it.</p>
     </div>
     <div class="chart" id="c-scatter"></div>
@@ -112,19 +112,28 @@
   <div class="chart wide" id="c-funnel"></div>
 </section>
 
-<section data-who="Aaryan" data-job="Portfolio and validation">
+<section class="opt" data-who="Aaryan" data-job="Portfolio and validation">
   <h2>We chose the best 40 that could still match the market’s risk</h2>
   <div class="half">
     <div>
       <h3>Portfolio beta each list can reach</h3>
       <div class="chart" id="c-beta"></div>
-      <p>The 40 highest scores could not reach beta 1. We solved for the best 40 that could. 32 names stayed, and average confidence moved only from 83.1 to 82.1.</p>
+      <p>The 40 highest scores cannot reach beta 1. We solved for the best 40 that can. 32 names stayed, and average confidence moved only from 83.1 to 82.1.</p>
     </div>
     <div>
       <h3>Then an optimiser set the weights</h3>
-      <dl><div><dt>Each stock</dt><dd>0.5% to 5%</dd></div><div><dt>Each sector</dt><dd>20% at most</dd></div><div><dt>Portfolio beta</dt><dd>1.0001</dd></div><div><dt>Invested, whole shares</dt><dd>₹9,99,984.05</dd></div><div><dt>Cash left</dt><dd>₹15.95</dd></div></dl>
+      <dl><div><dt>Each stock</dt><dd>0.5% to 5%</dd></div><div><dt>Each sector</dt><dd>20% at most</dd></div><div><dt>Portfolio beta, whole shares</dt><dd>1.0001</dd></div><div><dt>Invested, whole shares</dt><dd>₹9,99,984.05</dd></div></dl>
     </div>
   </div>
+  <div class="eq">
+    <div><b>Maximise</b></div>
+    <div><i>Σ w<sub>i</sub> s<sub>i</sub></i><span>confidence score of the portfolio</span></div>
+    <div><i>−</i></div>
+    <div><i><em>λ</em> Σ (w<sub>i</sub> − m<sub>i</sub>)<sup>2</sup></i><span>penalty for leaving market-cap weights, λ = 20</span></div>
+    <div><b>with</b></div>
+    <div><i>Σ w<sub>i</sub> <em>β</em><sub>i</sub> = 1</i><span>portfolio beta equal to the market’s</span></div>
+  </div>
+  <p class="note">w is our weight, s the confidence score ÷ 100, m the market-cap weight and β the beta of each stock.</p>
 </section>
 
 <section data-who="Aaryan" data-job="Portfolio and validation">
@@ -203,7 +212,7 @@
 </main>
 <footer><span id="who"></span><span id="num"></span></footer>
 <noscript>This presentation needs JavaScript.</noscript>
-<script src="data.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
